@@ -1,0 +1,71 @@
+﻿
+@{
+    ViewBag.Title = "CambiarContrasenia";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">Actualizar Contraseña</h2>
+            <form id="updatePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Contraseña Actual:</label>
+                    <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Nueva Contraseña:</label>
+                    <input type="password" class="form-control" id="newPassword" name="newPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirmar Nueva Contraseña:</label>
+                    <input type="password" class="form-control" id="confirmNewPassword" name="confirmNewPassword" required>
+                </div>
+                <br />
+                <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+            </form>
+            <p id="passwordMessage" class="mt-3"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('updatePasswordForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var contraseña = document.getElementById('currentPassword').value;
+        var nuevaContrasenia = document.getElementById('newPassword').value;
+        var confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+        if (nuevaContrasenia === confirmNewPassword) {
+
+            fetch('/Acceso/cambiarContrasenia', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ contraseña, nuevaContrasenia })
+            })
+                .then(function (respuesta) {
+                    if (respuesta.ok) {
+                        return respuesta.json();
+                    }
+                })
+                .then(function (data) {
+                    if (data === 1) {
+                        ASucces('La Contraseña se actualizo Correctamente!!  Continua utilizando la app con normalidad...');
+
+                    } else if (data === -1) {
+                        AWarning('No se pudo eliminar la carrera, intente de nuevo... ')
+                    } else {
+                        AError('Ocurrio un error al actualizar la contraseña')
+                    }
+
+                });
+
+        } else {
+            document.getElementById('passwordMessage').textContent = 'Las nuevas contraseñas no coinciden. Por favor, inténtalo de nuevo.';
+        }
+    });
+</script>

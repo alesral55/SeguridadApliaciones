@@ -1,0 +1,115 @@
+﻿
+@{
+    ViewBag.Title = "Vitacorizar";
+}
+
+<h2>Vitacorizar</h2>
+
+
+@{
+    ViewBag.Title = "Roles";
+}
+
+
+<h2>Mantenimiento de Roles</h2>
+
+<br>
+
+<div class="row">
+    <div class="col-md-6 col-lg-4 form-group">
+        <button type="button" id="btnCambioEstado" onclick="generarTabla('I')" class="btn btnProciegos2 btn-dark w-100">Roles Inactivos</button>
+    </div>
+</div>
+
+<br>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Descripción de Rol</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody id="tablaMantenimientos"></tbody>
+</table>
+
+<script>
+
+    if (typeof datosMantenimiento === 'undefined') {
+        var datosMantenimiento = []; // Declárala si no existe
+    } else {
+        datosMantenimiento.length = 0; // Límpiala si ya existe
+    }
+
+    ObtenerTbMantenimiento();
+
+    function ObtenerTbMantenimiento() {
+        fetch('/Bitacoras/ObtenerVitacoras')
+            .then(function (respuesta) {
+                if (respuesta.ok) {
+                    return respuesta.json();
+                } 
+            })
+            .then(function (datos) {
+                if (datos) {
+                    console.log(datos)
+                    datosMantenimiento = datos;
+                    generarTabla(true);
+                }
+            });
+    }
+
+
+    function generarTabla() {
+        const Mantenimientos = datosMantenimiento;
+        const btnRoles = document.getElementById('btnCambioEstado');
+        const tabla = document.getElementById('tablaMantenimientos');
+        tabla.innerHTML = '';
+
+        Mantenimientos.forEach((mantenimiento) => {
+
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+            <td>${mantenimiento.IdTabla}</td>
+            <td>${mantenimiento.NombreTabla}</td>
+            
+            <td>
+                <button class="btn btnRojo btn-dark" onclick="EliminarMantenimiento(${mantenimiento.IdTabla})">Eliminar</button>
+            </td>
+        `;
+            tabla.appendChild(fila);
+        }); // Cierra el forEach
+    }
+
+
+
+
+    function EliminarMantenimiento(id) {
+
+        fetch('/Bitacoras/EliminarVitacoras?id='+id)
+            .then(function (respuesta) {
+                if (respuesta.ok) {
+                    return respuesta.json();
+                }
+            })
+            .then(function (datos) {
+                if (datos == 2) {
+                    ASucces('El rol se activo Correctamente')
+                    ObtenerTbMantenimiento();
+                }
+                else if (datos == 1) {
+                    ASucces('El rol se des-activo Correctamente')
+                    ObtenerTbMantenimiento();
+                }
+                else {
+                    AError('Ocurrio un error con el servidor')
+                }
+            })
+            .catch(function (error) {
+                console.error('Error:', error);
+            });
+    }
+
+
+
+</script>

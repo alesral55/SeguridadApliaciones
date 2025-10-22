@@ -1,0 +1,114 @@
+﻿
+@{
+    ViewBag.Title = "ListadoUsuarios";
+}
+
+<h2>Listado Usuarios</h2>
+
+<div class="container-fluid px-0">
+    <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="h2">Lista de Participantes</h1>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addParticipantModal">
+                        <i class="bi bi-plus-circle me-2"></i>Agregar Participante
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <div class="container mt-5">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Registrar Compras Productos</h5>
+                </div>
+                <div class="card-body shadow">
+                    <table id="userTable" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>CUI</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Correo Electrónico</th>
+                                <th>Acciones
+                                <th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+
+    ListDetalle();
+    function ListDetalle() {
+        fetch('/Home/ObtenerListadoUsuarios')
+            .then(res => res.json())
+            .then(data => {
+                let tbody = document.querySelector("#userTable tbody");
+                tbody.innerHTML = '';
+                console.log(data)
+                data.forEach(function (datosP) {
+                    let fila = document.createElement("tr");
+                    fila.innerHTML = `
+                    <td>${datosP.CUI}</td>
+                    <td>${datosP.primerNombre}</td>
+                    <td>${datosP.primerApellido}</td>
+                    <td>${datosP.correo}</td>
+                    <td>
+                        <button class="btn btnAzul btn-dark" onclick="Actualizar(${datosP.CUI})">Editar</button>
+                        <button class="btn btnRojo btn-dark" onclick="EliminarMantenimiento(${datosP.CUI})">Eliminar</button>
+                    </td>
+                `;
+                    tbody.appendChild(fila);
+                });
+
+
+            })
+            .catch(error => console.error('Error al cargar usuarios:', error));
+    }
+
+
+
+
+    function EliminarMantenimiento(id) {
+
+        fetch('/Home/EliminarUsuarios?cui='+id)
+            .then(function (respuesta) {
+                if (respuesta.ok) {
+                    return respuesta.json();
+                }
+            })
+            .then(function (datos) {
+                if (datos) {
+                    // Mostrar alerta con la información de respuesta
+                    
+                    // Ocultar el modal de mantenimiento
+                    ObtenerTbMantenimiento()
+                }
+            })
+            .catch(function (error) {
+                console.error('Error:', error);
+            });
+    }
+
+    function Actualizar(cui) {
+        sessionStorage.setItem('cui', cui)
+        window.location.href = '/Home/ActualizarUsuarios'; 
+
+    }
+</script>
+
+

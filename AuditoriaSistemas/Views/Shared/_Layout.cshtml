@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
+
+    <link href="~/Content/bootstrap-5.2.3-dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/CustomCss/CLayout.css" rel="stylesheet" />
+    <script src="~/Content/bootstrap-5.2.3-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg CustomBg navbar-dark " style="position: sticky; top: 0; z-index: 100;">
+        <div class="container-fluid">
+            <img class="logo" src="~/Content/Imagenes/umg.png" />
+
+            <!-- Botón para abrir el menú en dispositivos móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-nav" style="margin-right:40px">
+                <img class="usr" src="~/Content/Imagenes/usr.png" />
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        @Session["nombre"].ToString()
+                    </a>
+
+                    <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="/Acceso/CambiarContrasenia">Cambiar Contraseña</a></li>
+                        <li><a class="dropdown-item" href="/Acceso/LogOut">Cerrar Sesión</a></li>
+                    </ul>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Contenedor del menú izquierdo -->
+    <div class="contenedormenu d-none d-lg-block position-fixed" style="width: 280px; height: 100%; z-index: 100; overflow: auto"  >
+        <ul class="list-unstyled ps-0">
+            <!-- Aquí van tus elementos del menú izquierdo -->
+
+            <div class="flex-shrink-0 p-3 CustomMenu">
+
+                <span class="fs-5 fw-semibold">Menu</span>
+            <li class="border-top my-3"></li>
+
+            <ul class="list-unstyled ps-0">
+
+
+
+                <li class="mb-1">
+                    @if (Convert.ToInt32(Session["usuario"]) >= 3)
+                    {
+                        <button class="btn btn-dark CustombtnMenu btn-toggle w-100 d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#reportes-collapse" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-file-earmark-text-fill me-2" viewBox="0 0 16 16">
+                                <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1zM4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1h-4z" />
+                            </svg>
+                            Reportes
+                        </button>
+                        <div class="collapse" id="reportes-collapse">
+                            <ul class="list-group ">
+                                <li class="list-group-item ctsLista"><a class="list-link" href="/Reportes/ReporteDeNotas">Reporte de Notas</a></li>
+                                <li class="list-group-item ctsLista"><a class="list-link" href="/Reportes/CuadroGeneralDeNotas">Cuadro General de Notas</a></li>
+
+                                <li class="list-group-item ctsLista"> <a class="list-link" href="~/Reportes/ListadoGeneralDeAlumnos">Listado General de Alumnos</a></li>
+                                <li class="list-group-item ctsLista"> <a class="list-link" href="~/Reportes/ListarGeneralDeDocentes">Listado General de Docentes</a></li>
+                                <li class="list-group-item ctsLista"> <a class="list-link" href="/Reportes/CursosAsignados">Cursos Asignados</a></li>
+                            </ul>
+                        </div>}
+                </li>
+
+                <li class="mb-1">
+                    @if (Convert.ToInt32(Session["usuario"]) >= 3)
+                    {
+                        <button class="btn btn-dark CustombtnMenu btn-toggle w-100 d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#mantenimiento-collapse" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-tools me-2" viewBox="0 0 16 16">
+                                <path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3c0-.269-.035-.53-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814L1 0Zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708ZM3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026L3 11Z" />
+                            </svg>
+                            Mantenimiento
+                        </button>
+                        <div class="collapse" id="mantenimiento-collapse">
+                            <ul class="list-group ">
+                                <li class="list-group-item ctsLista"><a class="list-link" href="/Home/Usuarios">Nuevo Usuario</a></li>
+                                <li class="list-group-item ctsLista"><a class="list-link" href="/Home/ActualizarUsuarios">Actualizar Usuario</a></li>
+                                <li class="list-group-item ctsLista"><a class="list-link" href="/Home/ListadoUsuarios">Reporte Usuarios</a></li>
+                                <li class="list-group-item ctsLista"><a class="list-link" href="~/Home/Roles">Roles</a></li>
+
+
+                            </ul>
+                        </div>
+                    }
+                </li>
+
+
+            </ul>
+
+            @if (Convert.ToInt32(Session["usuario"]) == 1 || Convert.ToInt32(Session["usuario"]) >= 3)
+            {
+                <li class="mb-1">
+                    <button class="btn btn-dark CustombtnMenu btn-toggle w-100 d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#bitacora-collapse" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-backpack3-fill me-2" viewBox="0 0 16 16">
+                            <path d="M5 10v3h6v-3h-1v.5a.5.5 0 0 1-1 0V10H5Z" />
+                            <path d="M6 2v.341a5.978 5.978 0 0 0-1.308.653l-.416-1.247a1 1 0 0 0-1.749-.284l-.77 1.027a1 1 0 0 0-.149.917l.803 2.407A5.985 5.985 0 0 0 2 8v5.5A2.5 2.5 0 0 0 4.5 16h7a2.5 2.5 0 0 0 2.5-2.5V8c0-.771-.146-1.509-.41-2.186l.801-2.407a1 1 0 0 0-.148-.917l-.77-1.027a1 1 0 0 0-1.75.284l-.415 1.247A5.976 5.976 0 0 0 10 2.34V2a2 2 0 1 0-4 0Zm1 0a1 1 0 0 1 2 0v.083a6.04 6.04 0 0 0-2 0V2Zm5.941 2.595a6.036 6.036 0 0 0-.8-.937l.531-1.595.77 1.027-.5 1.505ZM3.86 3.658a6.031 6.031 0 0 0-.8.937L2.557 3.09l.77-1.027.532 1.595Zm.18 3.772a4 4 0 0 1 7.92 0 .5.5 0 1 1-.99.142 3 3 0 0 0-5.94 0 .5.5 0 1 1-.99-.142ZM4 9.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-4Z" />
+                        </svg>
+                        Bitacora
+                    </button>
+                    <div class="collapse" id="bitacora-collapse">
+                        <ul class="list-group">
+                            <li class="list-group-item ctsLista"><a class="list-link" href="/Bitacoras/Vitacorizar">Vitacorizar</a></li>
+                            <li class="list-group-item ctsLista"><a class="list-link" href="/Bitacoras/Encriptador">Encriptador</a></li>
+                            <li class="list-group-item ctsLista"><a class="list-link" href="/Bitacoras/Operacion">Operaciones de Sistema</a></li>
+                            <li class="list-group-item ctsLista"><a class="list-link" href="/Bitacoras/Maestra">Tabla Maestra</a></li>
+                            <li class="list-group-item ctsLista"><a class="list-link" href="/Bitacoras/Detalle">Tabla de Detalle</a></li>
+                            <li class="list-group-item ctsLista"><a class="list-link" href="/Bitacoras/ErrorLog">Error Log</a></li>
+                        </ul>
+                    </div>
+                </li>
+            }
+        </ul>
+        </ul>
+    </div>
+
+    <main style="overflow: auto;">
+        <div class="container2 body-content">
+            @RenderBody()
+            <hr />
+            <footer>
+                <p>&copy; @DateTime.Now.Year - Seguridad y Auditoria de Sistemas by UMG Solola</p>
+            </footer>
+        </div>
+    </main>
+    <script src="~/Content/CustomJS/Alertas.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-alpha1/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Script para mostrar el menú en dispositivos móviles -->
+    <script>
+        $(document).ready(function () {
+            $('.navbar-toggler').on('click', function () {
+                $('.position-fixed').toggleClass('d-none d-lg-block');
+            });
+        });
+    </script>
+</body>
+</html>

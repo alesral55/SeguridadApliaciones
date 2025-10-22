@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewBag.Title = "Encriptador";
+}
+
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">Encriptador</h2>
+        <form id="updatePasswordForm">
+            <div class="form-group">
+                <label for="currentPassword">Cadena Desencriptada:</label>
+                <textarea class="form-control" id="Desencript"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="newPassword">Cadena Encriptada:</label>
+                <textarea class="form-control" id="Encript"></textarea>
+            </div>
+
+            <br />
+            <button type="button" onclick="Encriptar()" class="btn btn-primary">Encriptar cadena</button>
+            <button type="button" onclick="DesEncriptar()" class="btn btn-primary">Desencriptar cadena</button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    function Encriptar() {
+        const Desencript = document.getElementById('Desencript').value; // 'document' en minúsculas
+        if (!Desencript) { AWarning('Debe Ingresar la cadena a encriptar'); return}
+        console.log(Desencript)
+
+        fetch('/Bitacoras/Encriptar?Cadena='+Desencript)
+            .then(function (respuesta) {
+                if (respuesta.ok) {
+                    return respuesta.json();
+                }
+            })
+            .then(function (data) {
+                document.getElementById('Encript').value = data
+
+            });
+
+    }
+    function DesEncriptar() {
+        const Encript = document.getElementById('Encript').value; // 'document' en minúsculas
+        if (!Encript) { AWarning('Debe Ingresar la cadena a desencriptar'); return }
+        console.log(Encript)
+        fetch('/Bitacoras/Desencriptar?Cadena=' + Encript)
+            .then(function (respuesta) {
+                if (respuesta.ok) {
+                    return respuesta.json();
+                }
+            })
+            .then(function (data) {
+                document.getElementById('Desencript').value = data
+
+            });
+
+    }
+</script>

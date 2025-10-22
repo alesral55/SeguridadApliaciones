@@ -1,0 +1,252 @@
+﻿@{
+    ViewBag.Title = "Usuarios";
+}
+
+<h2>Actualizar Usuario</h2>
+
+<!-- Campo de búsqueda de usuario -->
+<form id="formBuscarUsuario">
+    <div class="row">
+        <div class="col-md-6 form-group">
+            <label class="form-label">Buscar por CUI:</label>
+            <input class="form-control" type="text" id="buscarCUI" required />
+        </div>
+        <div class="col-md-6 form-group">
+            <button type="button" onclick="buscarUsuario()" class="btn btn-primary mt-4">Buscar Usuario</button>
+        </div>
+    </div>
+</form>
+
+<form id="formActualizarUsuario">
+    <div class="row mt-4">
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">CUI:</label>
+            <input class="form-control" type="text" name="CUI" required />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Primer Nombre:</label>
+            <input class="form-control" type="text" name="primerNombre" required />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group">
+            <label class="form-label">Segundo Nombre:</label>
+            <input class="form-control" type="text" name="segundoNombre" />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Primer Apellido:</label>
+            <input class="form-control" type="text" name="primerApellido" required />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group">
+            <label class="form-label">Segundo Apellido:</label>
+            <input class="form-control" type="text" name="segundoApellido" />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Fecha de Nacimiento:</label>
+            <input class="form-control" type="date" name="fechaDeNacimiento" required />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Correo:</label>
+            <input class="form-control" type="email" name="correo" required />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Teléfono:</label>
+            <input class="form-control" type="tel" name="telefono" required />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group">
+            <label class="form-label">Género:</label>
+            <select class="form-control" name="genero" required>
+                <option value="">Seleccione el género</option>
+                <option value="M">Masculino</option>
+                <option value="F">Femenino</option>
+            </select>
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group">
+            <label class="form-label">ID Rol:</label>
+            <select class="form-control" name="idRol" required>     </select>
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Contraseña:</label>
+            <input class="form-control" type="password" name="contrasenia" readonly />
+        </div>
+
+        <div class="col-md-6 col-lg-4 form-group">
+            <label class="form-label">Dirección:</label>
+            <input class="form-control" type="text" name="direccion" required />
+        </div>
+
+        <!-- Otros campos de nombre, apellido, etc. igual que antes... -->
+
+        <div class="col-md-6 col-lg-4 form-group was-validated">
+            <label class="form-label">Fotografía:</label>
+            <input class="form-control" type="file" name="fotografia" id="fotografia" accept="image/*" onchange="previsualizarImagen()" />
+            <img id="previewImagen" src="#" alt="Previsualización Imagen" class="img-thumbnail mt-2" style="display:none; max-width: 100%; height: auto;" />
+        </div>
+
+        <div class="col-md-12 mt-3">
+            <button type="button" id="actualizarUsuario" onclick="ActualizarUsuario()" class="btn btn-primary w-100">Actualizar Usuario</button>
+        </div>
+    </div>
+</form>
+
+<script>
+
+    function inicio() {
+        console.log(sessionStorage.getItem('cui'))
+        const cui = sessionStorage.getItem('cui')
+        if (cui!= '') {
+            document.getElementById('buscarCUI').value = cui
+            buscarUsuario()
+        }
+    }
+    async function buscarUsuario() {
+        const cui = document.getElementById('buscarCUI').value;
+
+        try {
+            const respuesta = await fetch(`/Home/ObtenerUsuarioPorCUI?cui=${cui}`);
+            if (respuesta.ok) {
+                const usuario = await respuesta.json();
+                console.log(usuario);
+
+                // Rellenar el formulario con los datos del usuario
+                document.querySelector('[name="CUI"]').value = usuario.CUI;
+                document.querySelector('[name="primerNombre"]').value = usuario.primerNombre;
+                document.querySelector('[name="segundoNombre"]').value = usuario.segundoNombre;
+                document.querySelector('[name="primerApellido"]').value = usuario.primerApellido;
+                document.querySelector('[name="segundoApellido"]').value = usuario.segundoApellido;
+                document.querySelector('[name="fechaDeNacimiento"]').value = new Date(parseInt(usuario.fechaDeNacimiento.replace(/[^0-9]/g, ''))).toISOString().split('T')[0];
+                document.querySelector('[name="correo"]').value = usuario.correo;
+                document.querySelector('[name="telefono"]').value = usuario.telefono;
+                document.querySelector('[name="genero"]').value = usuario.genero;
+                document.querySelector('[name="idRol"]').value = usuario.idRol;
+                document.querySelector('[name="contrasenia"]').value = usuario.contrasenia;
+                document.querySelector('[name="direccion"]').value = usuario.direccion;
+
+                // Convertir la imagen Base64 y mostrarla
+                const previewImagen = document.getElementById('previewImagen');
+                previewImagen.src = 'data:image/png;base64,' + usuario.fotografia;
+                previewImagen.style.display = 'block';
+
+            } else {
+                alert("Usuario no encontrado");
+            }
+        } catch (error) {
+            console.error('Error al buscar el usuario:', error);
+        }
+    }
+
+
+    function previsualizarImagen() {
+        const input = document.getElementById('fotografia');
+        const preview = document.getElementById('previewImagen');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+    async function ActualizarUsuario() {
+        const fileInput = document.getElementById('fotografia');
+        let base64String = "";
+
+        // Convertir la imagen en base64 si hay un archivo seleccionado
+        if (fileInput.files[0]) {
+            base64String = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(fileInput.files[0]);
+                reader.onload = () => resolve(reader.result.split(',')[1]); // Obtener solo la parte de base64
+                reader.onerror = (error) => reject(error);
+            });
+        } else {
+            // Usar la imagen previa si no se ha cambiado la foto
+            const previewSrc = document.getElementById('previewImagen').src;
+            base64String = previewSrc.includes("data:image") ? previewSrc.split(',')[1] : "";
+        }
+
+        // Capturar todos los valores del formulario
+        const formData = new FormData(document.getElementById('formActualizarUsuario'));
+
+        const usuario = {
+            CUI: formData.get("CUI"),
+            primerNombre: formData.get("primerNombre"),
+            segundoNombre: formData.get("segundoNombre"),
+            primerApellido: formData.get("primerApellido"),
+            segundoApellido: formData.get("segundoApellido"),
+            fechaDeNacimiento: formData.get("fechaDeNacimiento"),
+            correo: formData.get("correo"),
+            telefono: formData.get("telefono"),
+            genero: formData.get("genero"),
+            idRol: formData.get("idRol"),
+            direccion: formData.get("direccion"),
+            fotografia: base64String // Imagen existente o nueva
+        };
+
+        try {
+            const respuesta = await fetch('/Home/ActualizarUsuario', {
+                method: 'POST',
+                body: JSON.stringify(usuario),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (respuesta.ok) {
+                alert("Usuario actualizado correctamente");
+            } else {
+                alert("Error al actualizar el usuario");
+            }
+        } catch (error) {
+            console.error('Error al actualizar el usuario:', error);
+        }
+    }
+
+    ObtenerTbMantenimiento()
+    function ObtenerTbMantenimiento() {
+        fetch('/Home/ObtenerRoles')
+            .then(function (respuesta) {
+                if (respuesta.ok) {
+                    return respuesta.json();
+                }
+            })
+            .then(function (datos) {
+                let datosMantenimiento
+                if (datos) {
+                    console.log(datos);
+                    datosMantenimiento = datos.filter(dato => dato.estado == 'A');
+                    //console.log(datosMantenimiento);
+
+                }
+                const selectElement = document.querySelector('select[name="idRol"]');
+
+                const opcionDefault = document.createElement('option');
+                opcionDefault.value = '';
+                opcionDefault.text = 'Seleccione el un Rol';
+                selectElement.appendChild(opcionDefault);
+
+
+                datosMantenimiento.forEach(mante => {
+                    const option = document.createElement('option');
+                    option.value = mante.idRol;
+                    option.text = mante.descripcionDeRol;
+
+
+                    selectElement.appendChild(option);
+                });
+                inicio()
+
+            });
+    }
+
+</script>

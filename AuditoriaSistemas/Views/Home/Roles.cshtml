@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "Roles";
+}
+
+
+<h2>Mantenimiento de Roles</h2>
+
+<br>
+
+<div class="row">
+    <div class="col-md-6 col-lg-4 form-group">
+        <button type="button" id="nuevoRol" onclick="abrirModalInsertar()" class="btn Custombtn btn-dark w-100">Agregar Nuevo Rol</button>
+    </div>
+    <div class="col-md-6 col-lg-4 form-group">
+    </div>
+    <div class="col-md-6 col-lg-4 form-group">
+        <button type="button" id="btnCambioEstado" onclick="generarTabla('I')" class="btn btnProciegos2 btn-dark w-100">Roles Inactivos</button>
+    </div>
+</div>
+
+<br>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Descripción de Rol</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody id="tablaMantenimientos"></tbody>
+</table>
+
+<!-- Modal para Insertar Rol -->
+<div class="modal fade" id="modalMantenimiento" tabindex="-1" role="dialog" aria-labelledby="modalInsertarRolLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModal">Agregar nuevo Rol</h5>
+            </div>
+            <div class="modal-body">
+                <form id="formI">
+                    <div class="form-group">
+                        <label for="descripcionDeRol">Descripción de Rol</label>
+                        <input type="hidden" class="form-control" name="idRol">
+                        <input type="text" class="form-control" name="descripcionDeRol" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btnRojo btn-dark" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" id="btnGuardar" class="btn btnAzul btn-dark" onclick="CrearMantenimiento()">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Content/CustomJS/Roles.js"></script>

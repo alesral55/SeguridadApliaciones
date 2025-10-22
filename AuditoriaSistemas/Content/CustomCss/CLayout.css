@@ -1,0 +1,190 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Krub', sans-serif;
+}
+
+
+.logo {
+    height: 70px;
+}
+.container2 {
+    margin-left: 15px; /* El mismo ancho que el menú lateral */
+    margin-right: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+@media (min-width: 992px) {
+    .container2 {
+        margin-left: 295px; /* El mismo ancho que el menú lateral */
+        margin-right: 15px;
+        margin-top: 25px;
+        margin-bottom: 20px;
+    }
+}
+
+.CustomBg {
+    background: rgb(0,51,117);
+    background: linear-gradient(90deg, rgba(0,51,117,1) 31%, rgba(0,76,176,1) 100%);
+}
+
+.CustomMenu {
+    color: white;
+}
+/* cajas del menu */
+.CustombtnMenu {
+    text-align: left;
+    background: rgb(0,54,125);
+    background: linear-gradient(230deg, rgba(0,54,125,1) 67%, rgba(0,76,176,1) 100%);
+    border-color: #2B4F59;
+}
+
+.ctsLista {
+    color: white;
+    background-color: #306cba;
+}
+
+.list-link {
+    text-decoration: none;
+    color: white;
+}
+
+    .list-link:hover {
+        color: #fff;
+        font-weight: bold;
+    }
+
+.contenedormenu {
+    background:  #003375;
+}
+
+
+
+.full-width-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .full-width-table td {
+        width: 50%;
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+        /* Otras propiedades de estilo que desees */
+    }
+
+.usr{
+    background-color:white;
+    border-radius: 50px;
+    width:40px;
+    height:40px;
+}
+
+.mi-tabla-personalizada .seleccionada {
+    background-color: #3498db;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+.fila-seleccionada {
+    background-color: #cce5ff; /* Color de fila seleccionada */
+}
+
+.fc-button {
+    pointer-events: visiblePainted;
+}
+
+/* Estilos para los inputs en flujo */
+.input-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+    .input-flow input[type="text"] {
+        width: 150px;
+        padding: 10px;
+        margin: 0 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .input-flow span {
+        font-size: 20px;
+    }
+.cursoHeader {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+
+.hero-section {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 4rem 2rem;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.team-member {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+    .team-member:hover {
+        transform: translateY(-5px);
+    }
+
+    .team-member h2 {
+        color: #007bff;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 0.5rem;
+    }
+
+.team-info {
+    color: #495057;
+}
+
+.badge-custom {
+    background: #e9ecef;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    color: #495057;
+    font-weight:  500;
+}
+
+
+
+.page-header {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 2rem;
+}
+
+.btn-action {
+    padding: 0.375rem 0.75rem;
+    margin: 0 0.2rem;
+}
+
+
+.status-active {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 0.25rem 0.5rem;
+    border-radius: 50px;
+    font-size:  0.875rem;
+}
